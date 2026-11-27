@@ -1,0 +1,402 @@
+import type {
+  CampusEvent,
+  CategoryItem,
+  ChartPoint,
+  FeatureItem,
+  ParticipantItem,
+  StatItem,
+  StepItem,
+  TestimonialItem,
+} from '../types';
+
+export const STATS: StatItem[] = [
+  {
+    id: 'events',
+    target: 500,
+    suffix: '+',
+    displayFormat: 'plain',
+    label: 'Events',
+    sublabel: 'Hosted across partner campuses',
+  },
+  {
+    id: 'registrations',
+    target: 10,
+    suffix: 'K+',
+    displayFormat: 'k',
+    label: 'Registrations',
+    sublabel: 'Instant QR passes issued',
+  },
+  {
+    id: 'organizers',
+    target: 50,
+    suffix: '+',
+    displayFormat: 'plain',
+    label: 'Organizers',
+    sublabel: 'Clubs, societies & departments',
+  },
+  {
+    id: 'students',
+    target: 25,
+    suffix: 'K+',
+    displayFormat: 'k',
+    label: 'Students',
+    sublabel: 'Actively discovering weekly',
+  },
+];
+
+export const EVENTS: CampusEvent[] = [
+  {
+    id: 'evt-techfest-2026',
+    slug: 'techfest-2026',
+    title: 'TechFest 2026',
+    category: 'Technology',
+    badgeLabel: 'Technology',
+    shortDescription:
+      'Annual flagship technology showcase featuring AI keynotes, robotics demos, startup booths, and live product pitches.',
+    fullDescription:
+      'TechFest 2026 brings together student builders, engineering researchers, and industry mentors for a full-day celebration of emerging technology. Expect live robotics arenas, interactive AI labs, lightning talks, and networking with top campus innovators.',
+    date: 'April 15, 2026',
+    time: '09:30 AM – 06:00 PM',
+    venue: 'Main Auditorium',
+    organizer: 'ACM Student Chapter',
+    registered: 126,
+    capacity: 150,
+    featured: true,
+    price: 'Free with Student ID',
+    tags: ['AI & Robotics', 'Keynote', 'Networking'],
+    visualTheme: 'indigo',
+    highlights: [
+      'Keynote by leading AI systems engineers',
+      '20+ interactive student hardware & software booths',
+      'Verified digital certificate for attendees',
+    ],
+  },
+  {
+    id: 'evt-design-sprint',
+    slug: 'design-sprint',
+    title: 'Design Sprint',
+    category: 'Workshops',
+    badgeLabel: 'Workshop',
+    shortDescription:
+      'Hands-on 4-hour product design intensive covering rapid wireframing, Figma prototyping, and live critique.',
+    fullDescription:
+      'Learn how top product teams take an idea from rough problem statement to clickable prototype in a single afternoon. Bring your laptop and collaborate in small pods with senior UI/UX leads.',
+    date: 'April 18, 2026',
+    time: '02:00 PM – 06:00 PM',
+    venue: 'Innovation Lab',
+    organizer: 'Campus Design Guild',
+    registered: 38,
+    capacity: 50,
+    featured: true,
+    price: 'Free',
+    tags: ['UI/UX', 'Figma', 'Hands-On'],
+    visualTheme: 'emerald',
+    highlights: [
+      'Guided Figma component & auto-layout clinic',
+      '1-on-1 portfolio & prototype feedback',
+      'Starter UI kit & sprint workbook included',
+    ],
+  },
+  {
+    id: 'evt-campus-battle',
+    slug: 'campus-battle',
+    title: 'Campus Battle',
+    category: 'Competitions',
+    badgeLabel: 'Competition',
+    shortDescription:
+      'High-energy inter-department championship combining strategic team challenges, esports finals, and live brackets.',
+    fullDescription:
+      'Represent your department in the ultimate multi-round campus showdown. Teams compete across strategy relays, rapid trivia, and stage finals in front of a packed crowd.',
+    date: 'April 22, 2026',
+    time: '04:00 PM – 08:30 PM',
+    venue: 'Sports Complex',
+    organizer: 'Student Athletics & Esports Council',
+    registered: 72,
+    capacity: 100,
+    featured: true,
+    price: 'Free',
+    tags: ['Inter-Dept', 'Trophy', 'Live Bracket'],
+    visualTheme: 'amber',
+    highlights: [
+      'Live bracket scoreboard and arena commentary',
+      'Championship trophy & ₹25,000 prize pool',
+      'Priority QR fast-lane entry for registered squads',
+    ],
+  },
+  {
+    id: 'evt-hackathon-2026',
+    slug: 'hackathon-2026',
+    title: 'Hackathon 2026',
+    category: 'Technology',
+    badgeLabel: 'Technology',
+    shortDescription:
+      '24-hour flagship buildathon where student teams ship real software products across FinTech, Campus Life, and AI tracks.',
+    fullDescription:
+      'Build from zero to launch in 24 hours with midnight mentorship, cloud credits, hardware kits, and live demos before venture & engineering judges.',
+    date: 'April 25, 2026',
+    time: '09:00 AM – 09:00 AM (+1 Day)',
+    venue: 'Engineering Innovation Hall',
+    organizer: 'Google Developer Group on Campus',
+    registered: 125,
+    capacity: 150,
+    featured: false,
+    price: 'Free (Meals Included)',
+    tags: ['24-Hour', 'Buildathon', 'Mentorship'],
+    visualTheme: 'cyan',
+    highlights: [
+      'Dedicated mentor office hours throughout the night',
+      'Live sponsor API challenges and hardware loaners',
+      'Instant QR check-in and team badge issuance',
+    ],
+  },
+  {
+    id: 'evt-aurora-cultural',
+    slug: 'aurora-cultural-night',
+    title: 'Aurora Cultural Night',
+    category: 'Cultural',
+    badgeLabel: 'Cultural',
+    shortDescription:
+      'An open-air evening of indie bands, contemporary choreography, theatre showcases, and campus food pop-ups.',
+    fullDescription:
+      'Celebrate campus creativity under the lights at the Central Amphitheatre. Featuring 12 student performing collectives, acoustic sessions, and curated art installations.',
+    date: 'April 28, 2026',
+    time: '06:30 PM – 10:30 PM',
+    venue: 'Central Amphitheatre',
+    organizer: 'Cultural & Arts Society',
+    registered: 264,
+    capacity: 300,
+    featured: false,
+    price: 'Free with QR Pass',
+    tags: ['Live Music', 'Dance', 'Open Air'],
+    visualTheme: 'violet',
+    highlights: [
+      'Headline performance by campus indie collective',
+      'Interactive lantern & digital projection zone',
+      'Zero-queue QR gate validation',
+    ],
+  },
+  {
+    id: 'evt-ai-systems-seminar',
+    slug: 'ai-future-systems-seminar',
+    title: 'Applied AI & Systems Seminar',
+    category: 'Seminars',
+    badgeLabel: 'Seminar',
+    shortDescription:
+      'Deep-dive seminar with alumni researchers on scaling inference pipelines, agentic tools, and career paths in ML.',
+    fullDescription:
+      'Join senior research engineers and university faculty for a structured conversation on production machine learning, evaluation benchmarks, and open-source research opportunities.',
+    date: 'May 02, 2026',
+    time: '11:00 AM – 01:30 PM',
+    venue: 'Lecture Theatre B2',
+    organizer: 'Department of Computer Science',
+    registered: 88,
+    capacity: 120,
+    featured: false,
+    price: 'Free',
+    tags: ['Research', 'Alumni Talk', 'Q&A'],
+    visualTheme: 'rose',
+    highlights: [
+      'Open floor Q&A with industry ML engineers',
+      'Curated summer research reading list',
+      'Digital attendance certificate issued automatically',
+    ],
+  },
+];
+
+export const CATEGORIES: CategoryItem[] = [
+  {
+    id: 'academic',
+    name: 'Academic',
+    emoji: '🎓',
+    count: 48,
+    tagline: 'Symposiums, research talks & paper clinics',
+    accent: 'from-blue-500/15 to-indigo-500/15 text-blue-600 dark:text-blue-400 border-blue-200/70 dark:border-blue-500/20',
+  },
+  {
+    id: 'technology',
+    name: 'Technology',
+    emoji: '💻',
+    count: 92,
+    tagline: 'Hackathons, AI labs & developer meetups',
+    accent: 'from-indigo-500/15 to-cyan-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-200/70 dark:border-indigo-500/20',
+  },
+  {
+    id: 'cultural',
+    name: 'Cultural',
+    emoji: '🎨',
+    count: 64,
+    tagline: 'Music nights, theatre, art & photography',
+    accent: 'from-fuchsia-500/15 to-pink-500/15 text-fuchsia-600 dark:text-fuchsia-400 border-fuchsia-200/70 dark:border-fuchsia-500/20',
+  },
+  {
+    id: 'competitions',
+    name: 'Competitions',
+    emoji: '🏆',
+    count: 57,
+    tagline: 'Case challenges, debates & esports finals',
+    accent: 'from-amber-500/15 to-orange-500/15 text-amber-600 dark:text-amber-400 border-amber-200/70 dark:border-amber-500/20',
+  },
+  {
+    id: 'sports',
+    name: 'Sports',
+    emoji: '🏃',
+    count: 41,
+    tagline: 'Inter-hostel leagues, marathons & fitness',
+    accent: 'from-emerald-500/15 to-teal-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-200/70 dark:border-emerald-500/20',
+  },
+  {
+    id: 'workshops',
+    name: 'Workshops',
+    emoji: '🎤',
+    count: 76,
+    tagline: 'Hands-on bootcamps & studio sprints',
+    accent: 'from-teal-500/15 to-cyan-500/15 text-teal-600 dark:text-teal-400 border-teal-200/70 dark:border-teal-500/20',
+  },
+  {
+    id: 'seminars',
+    name: 'Seminars',
+    emoji: '💼',
+    count: 53,
+    tagline: 'Founder fireside chats & career panels',
+    accent: 'from-rose-500/15 to-orange-500/15 text-rose-600 dark:text-rose-400 border-rose-200/70 dark:border-rose-500/20',
+  },
+  {
+    id: 'fests',
+    name: 'Fests',
+    emoji: '🎉',
+    count: 29,
+    tagline: 'Flagship multi-day annual campus festivals',
+    accent: 'from-violet-500/15 to-purple-500/15 text-violet-600 dark:text-violet-400 border-violet-200/70 dark:border-violet-500/20',
+  },
+];
+
+export const HOW_IT_WORKS_STEPS: StepItem[] = [
+  {
+    step: '01',
+    title: 'Discover',
+    description: 'Browse upcoming events and find something that interests you.',
+  },
+  {
+    step: '02',
+    title: 'Register',
+    description: 'Reserve your seat in seconds with online registration.',
+  },
+  {
+    step: '03',
+    title: 'Get Your Pass',
+    description: 'Receive your digital confirmation and QR code instantly.',
+  },
+  {
+    step: '04',
+    title: 'Show Up',
+    description: 'Scan your QR pass at the venue and enjoy the event.',
+  },
+];
+
+export const PLATFORM_FEATURES: FeatureItem[] = [
+  {
+    id: 'seat-tracking',
+    title: 'Real-Time Seat Tracking',
+    description: 'Always know exactly how many seats remain.',
+    iconName: 'Activity',
+    accent: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+  },
+  {
+    id: 'smart-registration',
+    title: 'Smart Registration',
+    description: 'Fast and simple online registration for students.',
+    iconName: 'Zap',
+    accent: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border-indigo-500/20',
+  },
+  {
+    id: 'qr-checkin',
+    title: 'QR Check-In',
+    description: 'Verify registrations and track attendance instantly.',
+    iconName: 'QrCode',
+    accent: 'bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20',
+  },
+  {
+    id: 'notifications',
+    title: 'Notifications',
+    description: 'Keep students updated about events, changes, and reminders.',
+    iconName: 'Bell',
+    accent: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+  },
+  {
+    id: 'analytics',
+    title: 'Analytics',
+    description: 'Understand registrations, attendance, and event performance.',
+    iconName: 'BarChart3',
+    accent: 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border-violet-500/20',
+  },
+  {
+    id: 'certificates',
+    title: 'Digital Certificates',
+    description: 'Automatically issue certificates to eligible participants.',
+    iconName: 'Award',
+    accent: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
+  },
+  {
+    id: 'waitlist',
+    title: 'Waitlist',
+    description: 'Allow students to join a waitlist when an event reaches capacity.',
+    iconName: 'Users',
+    accent: 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/20',
+  },
+  {
+    id: 'secure-platform',
+    title: 'Secure Platform',
+    description: 'Role-based access and secure authentication for students, organizers, and administrators.',
+    iconName: 'ShieldCheck',
+    accent: 'bg-teal-500/10 text-teal-600 dark:text-teal-400 border-teal-500/20',
+  },
+];
+
+export const TESTIMONIALS: TestimonialItem[] = [
+  {
+    id: 't1',
+    quote:
+      'CampusConnect completely changed how we manage our college events. We can see registrations and capacity in real time.',
+    role: 'Event Organizer',
+    name: 'Rohan Kulkarni',
+    affiliation: 'ACM Chapter Lead • Engineering Council',
+    initials: 'RK',
+    accent: 'from-indigo-500 to-cyan-500',
+  },
+  {
+    id: 't2',
+    quote:
+      'I can discover events and register in seconds instead of searching through different forms and groups.',
+    role: 'Student',
+    name: 'Ananya Sharma',
+    affiliation: 'B.Tech Computer Science • Class of 2027',
+    initials: 'AS',
+    accent: 'from-violet-500 to-fuchsia-500',
+  },
+  {
+    id: 't3',
+    quote: 'The QR check-in made our event entry much faster and easier.',
+    role: 'Fest Coordinator',
+    name: 'Kabir Nair',
+    affiliation: 'Core Committee • Annual Spring Fest',
+    initials: 'KN',
+    accent: 'from-emerald-500 to-teal-500',
+  },
+];
+
+export const ORGANIZER_CHART_DATA: ChartPoint[] = [
+  { day: 'Mon', value: 42 },
+  { day: 'Tue', value: 68 },
+  { day: 'Wed', value: 54 },
+  { day: 'Thu', value: 89 },
+  { day: 'Fri', value: 112 },
+  { day: 'Sat', value: 136 },
+  { day: 'Sun', value: 125 },
+];
+
+export const ORGANIZER_PARTICIPANTS: ParticipantItem[] = [
+  { id: 'CC-8492', name: 'Aarav Mehta', dept: 'CSE • Year 3', status: 'Checked In', time: '2m ago' },
+  { id: 'CC-8493', name: 'Priya Nair', dept: 'ECE • Year 2', status: 'Confirmed', time: '5m ago' },
+  { id: 'CC-8494', name: 'Siddharth Rao', dept: 'Design • Year 4', status: 'Checked In', time: '11m ago' },
+  { id: 'CC-8495', name: 'Maya Lin', dept: 'AI & DS • Year 2', status: 'Confirmed', time: '18m ago' },
+];
