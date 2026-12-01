@@ -2,6 +2,12 @@
 
 A modern, responsive SaaS landing page and event discovery platform for college campuses — featuring real-time seat availability, category filtering, instant QR event passes, and an organizer dashboard preview.
 
+## Live Website
+
+**Direct Link:** [https://alphabroishere.github.io/CampusConnect---Discover.-Register.-Experience/](https://alphabroishere.github.io/CampusConnect---Discover.-Register.-Experience/)
+
+> Deployed automatically from `main` via GitHub Actions (`.github/workflows/deploy.yml`).
+
 ## Project Structure
 
 ```text
